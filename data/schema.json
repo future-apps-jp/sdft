@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SDFT Failure Case",
+  "type": "object",
+  "required": ["id", "system", "source", "description", "primary_category"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier (format: SYSTEM-NNN)",
+      "pattern": "^[A-Z]+-[0-9]{3}$"
+    },
+    "system": {
+      "type": "string",
+      "description": "Name of the AI scientist system"
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation for the failure documentation"
+    },
+    "description": {
+      "type": "string",
+      "description": "Clear description of the failure"
+    },
+    "primary_category": {
+      "type": "string",
+      "enum": ["IM-1", "IM-2", "IM-3", "TR-1", "TR-2", "TR-3", "TR-4", "TR-5", "TR-6", "EV-1", "EV-2", "EV-3", "EV-4", "TI-1", "TI-2", "TI-3"],
+      "description": "Primary SDFT category"
+    },
+    "secondary_category": {
+      "type": ["string", "null"],
+      "enum": ["IM-1", "IM-2", "IM-3", "TR-1", "TR-2", "TR-3", "TR-4", "TR-5", "TR-6", "EV-1", "EV-2", "EV-3", "EV-4", "TI-1", "TI-2", "TI-3", null],
+      "description": "Secondary SDFT category if applicable"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Severity of the failure"
+    },
+    "mitigation": {
+      "type": ["string", "null"],
+      "description": "How the failure was or could be addressed"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Additional context or observations"
+    }
+  }
+}
+

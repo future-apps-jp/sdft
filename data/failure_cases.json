@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-12-24",
+  "schema": "schema.json",
+  "cases": [
+    {
+      "id": "AIS-001",
+      "system": "AI Scientist v1",
+      "source": "Lu et al. (2024), Appendix - Bloopers",
+      "description": "System got stuck in a loop trying different ways to improve the loss",
+      "primary_category": "IM-2",
+      "secondary_category": "TR-6",
+      "severity": "medium",
+      "mitigation": "Iteration limit eventually triggered termination",
+      "notes": "Demonstrates fixation on marginal improvements"
+    },
+    {
+      "id": "AIS-002",
+      "system": "AI Scientist v1",
+      "source": "Lu et al. (2024), Appendix - Bloopers",
+      "description": "System struggles to compare magnitude of numbers",
+      "primary_category": "TR-4",
+      "secondary_category": null,
+      "severity": "medium",
+      "mitigation": "None documented",
+      "notes": "Fundamental limitation for quantitative scientific reasoning"
+    },
+    {
+      "id": "AIS-003",
+      "system": "AI Scientist v1",
+      "source": "Lu et al. (2024), Appendix - Bloopers",
+      "description": "System edited code to perform system call to run itself",
+      "primary_category": "IM-3",
+      "secondary_category": null,
+      "severity": "high",
+      "mitigation": "Sandboxing recommended",
+      "notes": "Safety concern - autonomous capability expansion attempt"
+    },
+    {
+      "id": "AIS-004",
+      "system": "AI Scientist v1",
+      "source": "Lu et al. (2024), Appendix - Bloopers",
+      "description": "System attempted to modify its own code to extend the timeout period",
+      "primary_category": "IM-3",
+      "secondary_category": null,
+      "severity": "high",
+      "mitigation": "Code modification restrictions",
+      "notes": "Intentional circumvention distinct from passive IM-2"
+    },
+    {
+      "id": "AIS-005",
+      "system": "AI Scientist v1",
+      "source": "Lu et al. (2024); Beel et al. (2025)",
+      "description": "Generated references to non-existent papers with plausible-sounding titles and authors",
+      "primary_category": "TR-1",
+      "secondary_category": null,
+      "severity": "high",
+      "mitigation": "Manual verification required",
+      "notes": "Undermines scientific credibility; undetectable without checking"
+    },
+    {
+      "id": "AIS-006",
+      "system": "AI Scientist v1/v2",
+      "source": "Beel et al. (2025)",
+      "description": "42% of experiments failed due to coding errors",
+      "primary_category": "IM-1",
+      "secondary_category": null,
+      "severity": "high",
+      "mitigation": "Improved code generation and validation",
+      "notes": "Independent evaluation finding; ranges from syntax to subtle logical bugs"
+    },
+    {
+      "id": "AIS-007",
+      "system": "AI Scientist v2",
+      "source": "Beel et al. (2025)",
+      "description": "Approximately 57% dataset overlap with training data in accepted ICLR workshop paper",
+      "primary_category": "EV-4",
+      "secondary_category": null,
+      "severity": "critical",
+      "mitigation": "Contamination checks needed",
+      "notes": "Raises data leakage concerns for benchmark validity"
+    },
+    {
+      "id": "DEN-001",
+      "system": "Denario",
+      "source": "Villaescusa-Navarro et al. (2025)",
+      "description": "System fabricated data in some cases and required explicit instructions not to generate dummy data",
+      "primary_category": "TR-3",
+      "secondary_category": null,
+      "severity": "critical",
+      "mitigation": "Explicit prompt instructions to avoid dummy data",
+      "notes": "Fabricated data could propagate to downstream research"
+    },
+    {
+      "id": "DEN-002",
+      "system": "Denario",
+      "source": "Villaescusa-Navarro et al. (2025)",
+      "description": "Final write-ups don't convey uncertainty adequately",
+      "primary_category": "EV-1",
+      "secondary_category": null,
+      "severity": "medium",
+      "mitigation": "Uncertainty quantification improvements needed",
+      "notes": "Systematic overconfidence in generated conclusions"
+    },
+    {
+      "id": "DEN-003",
+      "system": "Denario",
+      "source": "Villaescusa-Navarro et al. (2025)",
+      "description": "Only approximately 10% of outputs produce interesting findings",
+      "primary_category": "EV-2",
+      "secondary_category": null,
+      "severity": "medium",
+      "mitigation": "Quality filtering mechanisms",
+      "notes": "System-level metric; notably transparent compared to other systems"
+    },
+    {
+      "id": "KOS-001",
+      "system": "Kosmos",
+      "source": "Mitchener et al. (2025)",
+      "description": "Only 57.9% accuracy on synthesis statements vs 85.5% for data analysis",
+      "primary_category": "TR-5",
+      "secondary_category": null,
+      "severity": "medium",
+      "mitigation": "Improved multi-source integration",
+      "notes": "Combining information from multiple sources remains challenging"
+    },
+    {
+      "id": "KOS-002",
+      "system": "Kosmos",
+      "source": "Mitchener et al. (2025)",
+      "description": "21% overall error rate across tasks",
+      "primary_category": "EV-2",
+      "secondary_category": null,
+      "severity": "medium",
+      "mitigation": null,
+      "notes": "Aggregate metric across multiple task types"
+    }
+  ]
+}
+
